@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Agenda Mea — Task-uri, Planuri & Gânduri</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f2c59">
+    <style>
+        :root {
+            --primary: #0f2c59;
+            --primary-hover: #1b4965;
+            --bg: #f4f6fa;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+
+            --green-bg: #e6f4ea;
+            --green-border: #34a853;
+            --green-text: #137333;
+
+            --blue-bg: #e8f0fe;
+            --blue-text: #1a56db;
+            --orange-bg: #fff3e0;
+            --orange-text: #c2410c;
+            --purple-bg: #f3e8ff;
+            --purple-text: #7e22ce;
+            --teal-bg: #e6f7f2;
+            --teal-text: #0f766e;
+
+            --red-bg: #fce8e6;
+            --red-text: #c5221f;
+            --amber-bg: #fef3c7;
+            --amber-text: #b45309;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 14px 12px 60px 12px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--card-bg);
+            padding: 18px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            margin-bottom: 12px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-title h1 {
+            font-size: 21px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .header-title p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover { background: var(--primary-hover); }
+        .btn:active { transform: scale(0.97); }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--primary);
+            border: 1.5px solid #cbd5e1;
+        }
+        .btn-outline:hover { background: #eef2f8; border-color: var(--primary); }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        .btn-danger-outline {
+            background: #ffffff;
+            color: var(--red-text);
+            border: 1px solid #f5c2c7;
+        }
+        .btn-danger-outline:hover { background: var(--red-bg); }
+
+        /* CLOUD SYNC BAR */
+        .sync-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 12.5px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .pulse-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+            70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* STATS ROW */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 12px 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-card.done {
+            background: var(--green-bg);
+            border-left-color: var(--green-border);
+        }
+
+        .stat-card.notes {
+            background: var(--purple-bg);
+            border-left-color: #9333ea;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+        }
+
+        .stat-card.done .stat-label { color: var(--green-text); }
+        .stat-card.notes .stat-label { color: var(--purple-text); }
+
+        .stat-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .stat-card.done .stat-val { color: var(--green-text); }
+        .stat-card.notes .stat-val { color: var(--purple-text); }
+
+        /* TABS */
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: #e2e8f0;
+            padding: 5px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            padding: 10px 8px;
+            border-radius: 7px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        /* COMPOSER CARD */
+        .composer {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .composer-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .input-main, .textarea-main {
+            width: 100%;
+            font-family: inherit;
+            font-size: 16px; /* prevents iOS zoom */
+            padding: 11px 13px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            color: var(--text-main);
+            background: #f8fafc;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .input-main:focus, .textarea-main:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        .textarea-main {
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        .composer-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            align-items: center;
+        }
+
+        .select-field, .date-field {
+            font-family: inherit;
+            font-size: 14px;
+            padding: 8px 10px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--text-main);
+        }
+
+        .star-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 11px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .star-toggle.active {
+            background: var(--amber-bg);
+            border-color: #f59e0b;
+            color: var(--amber-text);
+        }
+
+        /* FILTER PILLS */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .pill {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #475569;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pill.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .search-input {
+            margin-left: auto;
+            font-family: inherit;
+            font-size: 14px;
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 999px;
+            background: #ffffff;
+            min-width: 170px;
+        }
+
+        /* TASK & NOTE CARDS */
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 10px;
+            padding: 13px 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            transition: all 0.15s ease;
+        }
+
+        .item-card.cat-scoala { border-left-color: #2563eb; }
+        .item-card.cat-serviciu { border-left-color: #ea580c; }
+        .item-card.cat-idei { border-left-color: #9333ea; }
+        .item-card.cat-personal { border-left-color: #0d9488; }
+
+        .item-card.is-done {
+            background: var(--green-bg);
+            border-color: var(--green-border);
+            border-left-color: var(--green-border);
+            opacity: 0.88;
+        }
+
+        .item-card.is-done .item-text {
+            text-decoration: line-through;
+            color: var(--green-text);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .item-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .check-circle {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border-radius: 50%;
+            border: 2px solid #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            margin-top: 1px;
+            background: #ffffff;
+        }
+
+        .item-card.is-done .check-circle {
+            background: var(--green-border);
+            border-color: var(--green-border);
+            color: #ffffff;
+        }
+
+        .item-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .note-body {
+            font-size: 14.5px;
+            color: var(--text-main);
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.55;
+        }
+
+        .item-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 9px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .badge-scoala { background: var(--blue-bg); color: var(--blue-text); }
+        .badge-serviciu { background: var(--orange-bg); color: var(--orange-text); }
+        .badge-idei { background: var(--purple-bg); color: var(--purple-text); }
+        .badge-personal { background: var(--teal-bg); color: var(--teal-text); }
+        .badge-date { background: #f1f5f9; color: #334155; }
+        .badge-overdue { background: var(--red-bg); color: var(--red-text); }
+        .badge-star { background: var(--amber-bg); color: var(--amber-text); }
+        .badge-ai { background: #e0f2fe; color: #0369a1; }
+
+        .item-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* WEEK GROUPING */
+        .week-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border);
+        }
+
+        .week-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .week-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 32px 16px;
+            color: var(--text-muted);
+            font-size: 14px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #0f2c59;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: all 0.25s ease;
+            z-index: 999;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        [hidden] { display: none !important; }
+
+        @media (max-width: 600px) {
+            .stats-grid { gap: 8px; }
+            .stat-val { font-size: 20px; }
+            .search-input { width: 100%; margin-left: 0; }
+        }
+
+        @media print {
+            body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+            .header-actions, .sync-bar, .tabs, .composer, .filter-bar, .item-actions, .toast { display: none !important; }
+            .header, .stat-card, .item-card, .week-section {
+                box-shadow: none !important;
+                background: #fff !important;
+                color: #000 !important;
+                border-color: #999 !important;
+            }
+            .badge { border: 1px solid #666 !important; background: #fff !important; color: #000 !important; }
+            h1, .stat-val, .week-title { color: #000 !important; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-top">
+            <div class="header-title">
+                <h1>📓 Agenda Mea — Task-uri &amp; Gânduri</h1>
+                <p id="today-label">Planificare personală simplă · Sincronizată PC ↔ Telefon ↔ AI</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn" onclick="syncFromCloud(true)">🔄 Sincronizează</button>
+            <button class="btn btn-outline" onclick="window.print()">🖨️ Tipărește</button>
+            <button class="btn btn-outline" onclick="exportBackup()">💾 Backup JSON</button>
+            <button class="btn btn-outline" onclick="document.getElementById('import-file').click()">📂 Import</button>
+            <input type="file" id="import-file" accept=".json" hidden onchange="importBackup(event)">
+        </div>
+    </div>
+
+    <!-- CLOUD SYNC BAR -->
+    <div class="sync-bar">
+        <div class="sync-status">
+            <span class="pulse-dot" id="sync-dot"></span>
+            <span id="sync-text">Se conectează la Cloud...</span>
+        </div>
+        <div style="color: var(--text-muted);">
+            Dispozitive: 💻 PC ↔ 📱 Telefon ↔ 🤖 AI
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">⬜ De făcut</div>
+            <div class="stat-val" id="stat-open">0</div>
+        </div>
+        <div class="stat-card done">
+            <div class="stat-label">✅ Rezolvate</div>
+            <div class="stat-val" id="stat-done">0</div>
+        </div>
+        <div class="stat-card notes">
+            <div class="stat-label">💡 Gânduri</div>
+            <div class="stat-val" id="stat-notes">0</div>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab-btn active" id="tab-tasks" onclick="switchTab('tasks')">✅ Task-uri</button>
+        <button class="tab-btn" id="tab-notes" onclick="switchTab('notes')">💡 Gânduri</button>
+        <button class="tab-btn" id="tab-weeks" onclick="switchTab('weeks')">📅 Săptămâni</button>
+    </div>
+
+    <!-- ==================== TAB 1: TASKS ==================== -->
+    <div id="view-tasks">
+        <div class="composer">
+            <div class="composer-title">➕ Adaugă un task sau un termen</div>
+            <input type="text" id="task-input" class="input-main" placeholder="Ce ai de făcut? (ex: De adunat cursurile la Judiciară...)" onkeydown="if(event.key==='Enter') addTask()">
+            <div class="composer-row">
+                <select id="task-cat" class="select-field">
+                    <option value="scoala">🔵 Școală</option>
+                    <option value="serviciu">🟠 Serviciu</option>
+                    <option value="idei">🟣 Idei / Proiecte</option>
+                    <option value="personal">🟢 Personal</option>
+                </select>
+                <input type="date" id="task-date" class="date-field" title="Termen opțional">
+                <button type="button" id="task-star-btn" class="star-toggle" onclick="toggleNewStar()">⭐ Important</button>
+                <button class="btn" style="margin-left:auto;" onclick="addTask()">Adaugă</button>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="pill active" data-filter="open" onclick="setTaskFilter('open', this)">De făcut</button>
+            <button class="pill" data-filter="all" onclick="setTaskFilter('all', this)">Toate</button>
+            <button class="pill" data-filter="done" onclick="setTaskFilter('done', this)">Rezolvate</button>
+            <button class="pill" data-filter="scoala" onclick="setTaskFilter('scoala', this)">🔵 Școală</button>
+            <button class="pill" data-filter="serviciu" onclick="setTaskFilter('serviciu', this)">🟠 Serviciu</button>
+            <button class="pill" data-filter="idei" onclick="setTaskFilter('idei', this)">🟣 Proiecte</button>
+            <button class="pill" data-filter="personal" onclick="setTaskFilter('personal', this)">🟢 Personal</button>
+        </div>
+
+        <div id="tasks-container" class="item-list"></div>
+    </div>
+
+    <!-- ==================== TAB 2: NOTES / THOUGHTS ==================== -->
+    <div id="view-notes" hidden>
+        <div class="composer">
+            <div class="composer-title">💡 Notează un gând, o idee sau o observație</div>
+            <textarea id="note-input" class="textarea-main" placeholder="Scrie liber ce îți trece prin minte..."></textarea>
+            <div class="composer-row">
+                <select id="note-cat" class="select-field">
+                    <option value="idei">🟣 Idei / Proiecte</option>
+                    <option value="scoala">🔵 Școală / Psihologie</option>
+                    <option value="personal">🟢 Personal</option>
+                    <option value="serviciu">🟠 Serviciu</option>
+                </select>
+                <button class="btn" style="margin-left:auto;" onclick="addNote()">Salvează gândul</button>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="pill active" onclick="setNoteFilter('all', this)">Toate</button>
+            <button class="pill" onclick="setNoteFilter('idei', this)">🟣 Idei</button>
+            <button class="pill" onclick="setNoteFilter('scoala', this)">🔵 Școală</button>
+            <button class="pill" onclick="setNoteFilter('personal', this)">🟢 Personal</button>
+            <button class="pill" onclick="setNoteFilter('serviciu', this)">🟠 Serviciu</button>
+            <input type="text" id="note-search" class="search-input" placeholder="🔍 Caută în gânduri..." oninput="renderNotes()">
+        </div>
+
+        <div id="notes-container" class="item-list"></div>
+    </div>
+
+    <!-- ==================== TAB 3: WEEKLY VIEW ==================== -->
+    <div id="view-weeks" hidden>
+        <div id="weeks-container"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast">Salvat!</div>
+
+<script>
+    const STORAGE_KEY = "agenda_personala_mihai_2026_v1";
+    const CLOUD_SYNC_URL = "https://mantledb.sh/v2/agenda-mihai-85b9f2c4/data";
+
+    const CAT_LABELS = {
+        scoala: { label: "🔵 Școală", badge: "badge-scoala" },
+        serviciu: { label: "🟠 Serviciu", badge: "badge-serviciu" },
+        idei: { label: "🟣 Idei / Proiecte", badge: "badge-idei" },
+        personal: { label: "🟢 Personal", badge: "badge-personal" }
+    };
+
+    let state = {
+        _updated_at: 0,
+        tasks: [],
+        notes: []
+    };
+
+    let activeTab = "tasks";
+    let taskFilter = "open";
+    let noteFilter = "all";
+    let newTaskStar = false;
+    let isSyncing = false;
+
+    function uid(prefix) {
+        return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+    }
+
+    function formatDateRo(isoDate) {
+        if (!isoDate) return "";
+        const [y, m, d] = isoDate.split("-");
+        const months = ["Ian", "Feb", "Mar", "Apr", "Mai", "Iun", "Iul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        return `${parseInt(d, 10)} ${months[parseInt(m, 10) - 1]} ${y}`;
+    }
+
+    function formatDateTimeRo(ts) {
+        const d = new Date(ts);
+        return d.toLocaleDateString("ro-RO", { day: "2-digit", month: "short", year: "numeric" }) +
+               " · " + d.toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function getTodayIso() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+    }
+
+    function updateTodayHeader() {
+        const now = new Date();
+        const str = now.toLocaleDateString("ro-RO", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        document.getElementById("today-label").innerText = str.charAt(0).toUpperCase() + str.slice(1) + " · PC ↔ Telefon ↔ AI";
+    }
+
+    function loadLocal() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.tasks) && Array.isArray(parsed.notes)) {
+                    state = parsed;
+                }
+            }
+        } catch (e) { console.error(e); }
+    }
+
+    function saveLocal() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { console.error(e); }
+    }
+
+    async function syncToCloud() {
+        setSyncStatus("loading", "Se salvează în Cloud...");
+        try {
+            state._updated_at = Date.now();
+            saveLocal();
+            const res = await fetch(CLOUD_SYNC_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(state)
+            });
+            if (res.ok) {
+                const t = new Date().toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" });
+                setSyncStatus("success", `Sincronizat cu Cloud (${t})`);
+            } else {
+                setSyncStatus("offline", "Salvat local (Eroare Cloud)");
+            }
+        } catch (e) {
+            setSyncStatus("offline", "Salvat local (Mod Offline)");
+        }
+    }
+
+    async function syncFromCloud(showFeedback = false) {
+        if (isSyncing) return;
+        isSyncing = true;
+        if (showFeedback) setSyncStatus("loading", "Se actualizează din Cloud...");
+        try {
+            const res = await fetch(CLOUD_SYNC_URL, { cache: "no-store" });
+            if (res.ok) {
+                const cloud = await res.json();
+                if (cloud && Array.isArray(cloud.tasks) && Array.isArray(cloud.notes)) {
+                    const localTs = state._updated_at || 0;
+                    const cloudTs = cloud._updated_at || 0;
+                    if (cloudTs >= localTs || (state.tasks.length === 0 && state.notes.length === 0)) {
+                        state = cloud;
+                        saveLocal();
+                        renderAll();
+                    } else if (localTs > cloudTs) {
+                        await syncToCloud();
+                    }
+                    const t = new Date().toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" });
+                    setSyncStatus("success", `Sincronizat cu Cloud (${t})`);
+                    if (showFeedback) showToast("Actualizat din Cloud!");
+                }
+            } else {
+                setSyncStatus("offline", "Mod Offline (Salvat local)");
+            }
+        } catch (e) {
+            setSyncStatus("offline", "Mod Offline (Salvat local)");
+        } finally {
+            isSyncing = false;
+        }
+    }
+
+    function setSyncStatus(type, msg) {
+        const dot = document.getElementById("sync-dot");
+        const txt = document.getElementById("sync-text");
+        txt.innerText = msg;
+        if (type === "success") {
+            dot.style.background = "#10b981";
+            dot.style.animation = "pulse 2s infinite";
+        } else if (type === "loading") {
+            dot.style.background = "#f59e0b";
+            dot.style.animation = "pulse 0.8s infinite";
+        } else {
+            dot.style.background = "#ef4444";
+            dot.style.animation = "none";
+        }
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.innerText = msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove("show"), 1700);
+    }
+
+    function switchTab(tab) {
+        activeTab = tab;
+        ["tasks", "notes", "weeks"].forEach(k => {
+            document.getElementById("view-" + k).hidden = (k !== tab);
+            document.getElementById("tab-" + k).classList.toggle("active", k === tab);
+        });
+        renderAll();
+    }
+
+    function toggleNewStar() {
+        newTaskStar = !newTaskStar;
+        document.getElementById("task-star-btn").classList.toggle("active", newTaskStar);
+    }
+
+    function addTask() {
+        const inp = document.getElementById("task-input");
+        const text = inp.value.trim();
+        if (!text) return;
+        const cat = document.getElementById("task-cat").value;
+        const date = document.getElementById("task-date").value || "";
+        state.tasks.unshift({
+            id: uid("t"),
+            text,
+            cat,
+            date,
+            important: newTaskStar,
+            done: false,
+            source: "user",
+            created_at: Date.now()
+        });
+        inp.value = "";
+        document.getElementById("task-date").value = "";
+        newTaskStar = false;
+        document.getElementById("task-star-btn").classList.remove("active");
+        renderAll();
+        syncToCloud();
+        showToast("Task adăugat!");
+    }
+
+    function toggleTask(id) {
+        const t = state.tasks.find(x => x.id === id);
+        if (!t) return;
+        t.done = !t.done;
+        t.done_at = t.done ? Date.now() : null;
+        renderAll();
+        syncToCloud();
+    }
+
+    function editTask(id) {
+        const t = state.tasks.find(x => x.id === id);
+        if (!t) return;
+        const updated = prompt("Editează task-ul:", t.text);
+        if (updated !== null && updated.trim()) {
+            t.text = updated.trim();
+            renderAll();
+            syncToCloud();
+            showToast("Task modificat!");
+        }
+    }
+
+    function deleteTask(id) {
+        if (!confirm("Ștergi acest task?")) return;
+        state.tasks = state.tasks.filter(x => x.id !== id);
+        renderAll();
+        syncToCloud();
+        showToast("Task șters.");
+    }
+
+    function addNote() {
+        const inp = document.getElementById("note-input");
+        const text = inp.value.trim();
+        if (!text) return;
+        const cat = document.getElementById("note-cat").value;
+        state.notes.unshift({
+            id: uid("n"),
+            text,
+            cat,
+            source: "user",
+            created_at: Date.now()
+        });
+        inp.value = "";
+        renderAll();
+        syncToCloud();
+        showToast("Gând salvat!");
+    }
+
+    function editNote(id) {
+        const n = state.notes.find(x => x.id === id);
+        if (!n) return;
+        const updated = prompt("Editează gândul:", n.text);
+        if (updated !== null && updated.trim()) {
+            n.text = updated.trim();
+            renderAll();
+            syncToCloud();
+            showToast("Gând actualizat!");
+        }
+    }
+
+    function moveNoteToTask(id) {
+        const n = state.notes.find(x => x.id === id);
+        if (!n) return;
+        state.tasks.unshift({
+            id: uid("t"),
+            text: n.text,
+            cat: n.cat || "idei",
+            date: "",
+            important: false,
+            done: false,
+            source: n.source || "user",
+            created_at: Date.now()
+        });
+        renderAll();
+        syncToCloud();
+        showToast("Copiat în lista de Task-uri!");
+    }
+
+    function deleteNote(id) {
+        if (!confirm("Ștergi acest gând?")) return;
+        state.notes = state.notes.filter(x => x.id !== id);
+        renderAll();
+        syncToCloud();
+        showToast("Gând șters.");
+    }
+
+    function setTaskFilter(f, btn) {
+        taskFilter = f;
+        document.querySelectorAll("#view-tasks .pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        renderTasks();
+    }
+
+    function setNoteFilter(f, btn) {
+        noteFilter = f;
+        document.querySelectorAll("#view-notes .pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        renderNotes();
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function buildTaskCardHtml(t) {
+        const catInfo = CAT_LABELS[t.cat] || CAT_LABELS.personal;
+        const today = getTodayIso();
+        const isOverdue = !t.done && t.date && t.date < today;
+        const dateBadge = t.date
+            ? `<span class="badge ${isOverdue ? 'badge-overdue' : 'badge-date'}">📅 ${formatDateRo(t.date)}${isOverdue ? ' (întârziat)' : ''}</span>`
+            : "";
+        const starBadge = t.important ? `<span class="badge badge-star">⭐ Important</span>` : "";
+        const aiBadge = t.source === "ai" ? `<span class="badge badge-ai">🤖 Notat de AI</span>` : "";
+
+        return `
+            <div class="item-card cat-${t.cat || 'personal'} ${t.done ? 'is-done' : ''}">
+                <div class="item-header">
+                    <div class="item-left" onclick="toggleTask('${t.id}')">
+                        <div class="check-circle">${t.done ? '✓' : ''}</div>
+                        <div class="item-text">${escapeHtml(t.text)}</div>
+                    </div>
+                </div>
+                <div class="item-meta">
+                    <div class="meta-tags">
+                        <span class="badge ${catInfo.badge}">${catInfo.label}</span>
+                        ${starBadge}
+                        ${dateBadge}
+                        ${aiBadge}
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-outline btn-sm" onclick="editTask('${t.id}')">✏️</button>
+                        <button class="btn btn-danger-outline btn-sm" onclick="deleteTask('${t.id}')">🗑️</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderTasks() {
+        const container = document.getElementById("tasks-container");
+        let list = [...state.tasks];
+
+        if (taskFilter === "open") list = list.filter(t => !t.done);
+        else if (taskFilter === "done") list = list.filter(t => t.done);
+        else if (["scoala", "serviciu", "idei", "personal"].includes(taskFilter)) {
+            list = list.filter(t => t.cat === taskFilter);
+        }
+
+        // Sort: undone first -> important first -> earliest date first -> newest created
+        list.sort((a, b) => {
+            if (a.done !== b.done) return a.done ? 1 : -1;
+            if (a.important !== b.important) return a.important ? -1 : 1;
+            if (a.date && b.date) return a.date.localeCompare(b.date);
+            if (a.date) return -1;
+            if (b.date) return 1;
+            return (b.created_at || 0) - (a.created_at || 0);
+        });
+
+        if (list.length === 0) {
+            container.innerHTML = `<div class="empty-state">Nu există task-uri în această categorie. Adaugă unul mai sus!</div>`;
+            return;
+        }
+        container.innerHTML = list.map(buildTaskCardHtml).join("");
+    }
+
+    function renderNotes() {
+        const container = document.getElementById("notes-container");
+        const q = (document.getElementById("note-search").value || "").trim().toLowerCase();
+        let list = [...state.notes];
+
+        if (noteFilter !== "all") list = list.filter(n => n.cat === noteFilter);
+        if (q) list = list.filter(n => n.text.toLowerCase().includes(q));
+
+        list.sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+
+        if (list.length === 0) {
+            container.innerHTML = `<div class="empty-state">Niciun gând salvat aici încă. Scrie prima ta idee mai sus!</div>`;
+            return;
+        }
+
+        container.innerHTML = list.map(n => {
+            const catInfo = CAT_LABELS[n.cat] || CAT_LABELS.idei;
+            const aiBadge = n.source === "ai" ? `<span class="badge badge-ai">🤖 Notat de AI</span>` : "";
+            return `
+                <div class="item-card cat-${n.cat || 'idei'}">
+                    <div class="note-body">${escapeHtml(n.text)}</div>
+                    <div class="item-meta">
+                        <div class="meta-tags">
+                            <span class="badge ${catInfo.badge}">${catInfo.label}</span>
+                            <span class="badge badge-date">🕒 ${formatDateTimeRo(n.created_at || Date.now())}</span>
+                            ${aiBadge}
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-outline btn-sm" title="Trimite în Task-uri" onclick="moveNoteToTask('${n.id}')">→ Task</button>
+                            <button class="btn btn-outline btn-sm" onclick="editNote('${n.id}')">✏️</button>
+                            <button class="btn btn-danger-outline btn-sm" onclick="deleteNote('${n.id}')">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function getMondayKey(isoDate) {
+        const [y, m, d] = isoDate.split("-").map(Number);
+        const dt = new Date(y, m - 1, d);
+        const day = dt.getDay(); // 0=Sun..6=Sat
+        const diff = (day === 0 ? -6 : 1 - day);
+        dt.setDate(dt.getDate() + diff);
+        const end = new Date(dt);
+        end.setDate(dt.getDate() + 6);
+        const key = dt.toISOString().slice(0, 10);
+        const label = `${dt.toLocaleDateString("ro-RO", { day: "2-digit", month: "short" })} – ${end.toLocaleDateString("ro-RO", { day: "2-digit", month: "short", year: "numeric" })}`;
+        return { key, label };
+    }
+
+    function renderWeeks() {
+        const container = document.getElementById("weeks-container");
+        const dated = state.tasks.filter(t => t.date).sort((a, b) => a.date.localeCompare(b.date));
+        const undated = state.tasks.filter(t => !t.date && !t.done);
+
+        const groups = {};
+        dated.forEach(t => {
+            const { key, label } = getMondayKey(t.date);
+            if (!groups[key]) groups[key] = { label, items: [] };
+            groups[key].items.push(t);
+        });
+
+        let html = "";
+        const keys = Object.keys(groups).sort();
+        const curWeekKey = getMondayKey(getTodayIso()).key;
+
+        keys.forEach(k => {
+            const g = groups[k];
+            const isCurrent = (k === curWeekKey);
+            html += `
+                <div class="week-section" style="${isCurrent ? 'border-top: 4px solid #f59e0b;' : ''}">
+                    <div class="week-header">
+                        <div class="week-title">${isCurrent ? '📍 SĂPTĂMÂNA CURENTĂ · ' : '📅 Săptămâna '}${g.label}</div>
+                        <span class="badge badge-date">${g.items.filter(x => !x.done).length} de făcut</span>
+                    </div>
+                    <div class="item-list">
+                        ${g.items.map(buildTaskCardHtml).join("")}
+                    </div>
+                </div>
+            `;
+        });
+
+        if (undated.length > 0) {
+            html += `
+                <div class="week-section">
+                    <div class="week-header">
+                        <div class="week-title">📌 Fără dată fixă (Oricând)</div>
+                        <span class="badge badge-date">${undated.length}</span>
+                    </div>
+                    <div class="item-list">
+                        ${undated.map(buildTaskCardHtml).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        if (!html) {
+            html = `<div class="empty-state">Adaugă date la task-uri și ele se vor grupa automat aici pe săptămâni!</div>`;
+        }
+        container.innerHTML = html;
+    }
+
+    function updateStats() {
+        const open = state.tasks.filter(t => !t.done).length;
+        const done = state.tasks.filter(t => t.done).length;
+        document.getElementById("stat-open").innerText = open;
+        document.getElementById("stat-done").innerText = done;
+        document.getElementById("stat-notes").innerText = state.notes.length;
+    }
+
+    function renderAll() {
+        updateStats();
+        renderTasks();
+        renderNotes();
+        renderWeeks();
+    }
+
+    function exportBackup() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Agenda_Mea_Backup_${getTodayIso()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup descărcat!");
+    }
+
+    function importBackup(evt) {
+        const file = evt.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const parsed = JSON.parse(reader.result);
+                if (parsed && Array.isArray(parsed.tasks) && Array.isArray(parsed.notes)) {
+                    state = parsed;
+                    renderAll();
+                    syncToCloud();
+                    showToast("Backup restaurat și sincronizat!");
+                } else {
+                    alert("Fișier JSON invalid.");
+                }
+            } catch (e) { alert("Eroare la citirea fișierului."); }
+        };
+        reader.readAsText(file);
+    }
+
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) syncFromCloud(); });
+    window.addEventListener("focus", () => syncFromCloud());
+    setInterval(syncFromCloud, 15000);
+
+    updateTodayHeader();
+    loadLocal();
+    renderAll();
+    syncFromCloud();
+</script>
+</body>
+</html>
