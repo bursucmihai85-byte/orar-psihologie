@@ -382,16 +382,28 @@
         .item-card.cat-idei { border-left-color: #9333ea; }
         .item-card.cat-personal { border-left-color: #0d9488; }
 
+        .item-card.is-overdue {
+            background: #fee2e2;
+            border-color: #f87171;
+            border-left-color: #dc2626;
+        }
+
+        .item-card.is-today {
+            background: #dcfce7;
+            border-color: #34d399;
+            border-left-color: #059669;
+        }
+
         .item-card.is-done {
-            background: var(--green-bg);
-            border-color: var(--green-border);
-            border-left-color: var(--green-border);
-            opacity: 0.88;
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            border-left-color: #94a3b8;
+            opacity: 0.78;
         }
 
         .item-card.is-done .item-text {
             text-decoration: line-through;
-            color: var(--green-text);
+            color: #64748b;
         }
 
         .item-header {
@@ -476,7 +488,8 @@
         .badge-idei { background: var(--purple-bg); color: var(--purple-text); }
         .badge-personal { background: var(--teal-bg); color: var(--teal-text); }
         .badge-date { background: #f1f5f9; color: #334155; }
-        .badge-overdue { background: var(--red-bg); color: var(--red-text); }
+        .badge-today { background: #bbf7d0; color: #065f46; }
+        .badge-overdue { background: #fecaca; color: #991b1b; }
         .badge-star { background: var(--amber-bg); color: var(--amber-text); }
         .badge-ai { background: #e0f2fe; color: #0369a1; }
 
@@ -985,14 +998,23 @@
         const catInfo = CAT_LABELS[t.cat] || CAT_LABELS.personal;
         const today = getTodayIso();
         const isOverdue = !t.done && t.date && t.date < today;
-        const dateBadge = t.date
-            ? `<span class="badge ${isOverdue ? 'badge-overdue' : 'badge-date'}">📅 ${formatDateRo(t.date)}${isOverdue ? ' (întârziat)' : ''}</span>`
-            : "";
+        const isToday = !t.done && t.date && t.date === today;
+        const statusClass = t.done ? "is-done" : (isOverdue ? "is-overdue" : (isToday ? "is-today" : ""));
+        let dateBadge = "";
+        if (t.date) {
+            if (isOverdue) {
+                dateBadge = `<span class="badge badge-overdue">🔴 ${formatDateRo(t.date)} · Expirat</span>`;
+            } else if (isToday) {
+                dateBadge = `<span class="badge badge-today">🟢 Azi · ${formatDateRo(t.date)}</span>`;
+            } else {
+                dateBadge = `<span class="badge badge-date">📅 ${formatDateRo(t.date)}</span>`;
+            }
+        }
         const starBadge = t.important ? `<span class="badge badge-star">⭐ Important</span>` : "";
         const aiBadge = t.source === "ai" ? `<span class="badge badge-ai">🤖 Notat de AI</span>` : "";
 
         return `
-            <div class="item-card cat-${t.cat || 'personal'} ${t.done ? 'is-done' : ''}">
+            <div class="item-card cat-${t.cat || 'personal'} ${statusClass}">
                 <div class="item-header">
                     <div class="item-left" onclick="toggleTask('${t.id}')">
                         <div class="check-circle">${t.done ? '✓' : ''}</div>
