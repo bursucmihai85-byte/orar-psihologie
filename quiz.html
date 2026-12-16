@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Quiz Sesiune — Antrenor Rapid Psihologie</title>
+    <style>
+        :root {
+            --primary: #0f2c59;
+            --primary-light: #1e3a8a;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+
+            --green-bg: #dcfce7;
+            --green-border: #10b981;
+            --green-text: #065f46;
+
+            --red-bg: #fee2e2;
+            --red-border: #ef4444;
+            --red-text: #991b1b;
+
+            --amber-bg: #fef3c7;
+            --amber-border: #f59e0b;
+            --amber-text: #92400e;
+
+            --blue-bg: #dbeafe;
+            --blue-text: #1e40af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 16px 12px 64px;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 14px rgba(15, 44, 89, 0.06);
+            border-top: 5px solid var(--primary);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .header-title h1 {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-title p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn, .btn-print {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .btn:hover, .btn-print:hover { background: var(--primary-light); }
+        .btn:active { transform: scale(0.98); }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--primary);
+            border: 1.5px solid #cbd5e1;
+        }
+        .btn-outline:hover { background: #f8fafc; border-color: var(--primary); }
+
+        .btn-green {
+            background: #059669;
+            color: #ffffff;
+        }
+        .btn-green:hover { background: #047857; }
+
+        .btn-danger-outline {
+            background: #ffffff;
+            color: #dc2626;
+            border: 1.5px solid #fca5a5;
+        }
+        .btn-danger-outline:hover { background: #fef2f2; }
+
+        .btn-lg {
+            padding: 13px 18px;
+            font-size: 15px;
+            width: 100%;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        /* SYNC BAR */
+        .sync-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .pulse-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* SUBJECT & PROGRESS BAR */
+        .control-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border);
+        }
+
+        .select-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .select-group {
+            flex: 1;
+            min-width: 190px;
+        }
+
+        .select-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .select-field, .input-field, .textarea-field {
+            width: 100%;
+            font-family: inherit;
+            font-size: 15px;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 9px;
+            background: #f8fafc;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .select-field:focus, .input-field:focus, .textarea-field:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        .textarea-field {
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .stat-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .chip-known { background: var(--green-bg); color: var(--green-text); }
+        .chip-wrong { background: var(--red-bg); color: var(--red-text); }
+        .chip-new { background: #f1f5f9; color: #475569; }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        /* QUESTION CARD */
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px 18px;
+            box-shadow: 0 6px 20px rgba(15, 44, 89, 0.08);
+            border: 1.5px solid var(--border);
+            margin-bottom: 14px;
+        }
+
+        .q-badges {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .badge-mod { background: var(--blue-bg); color: var(--blue-text); }
+        .badge-retry { background: var(--red-bg); color: var(--red-text); }
+        .badge-fresh { background: #f1f5f9; color: #475569; }
+
+        .q-text {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            line-height: 1.45;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .opt-btn {
+            width: 100%;
+            text-align: left;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 11px;
+            padding: 13px 14px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            transition: all 0.14s ease;
+            line-height: 1.4;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .opt-btn:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+
+        .opt-btn:disabled {
+            cursor: default;
+        }
+
+        .opt-letter {
+            min-width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: #f1f5f9;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .opt-btn.is-correct {
+            background: var(--green-bg);
+            border-color: var(--green-border);
+            color: var(--green-text);
+            font-weight: 700;
+        }
+        .opt-btn.is-correct .opt-letter {
+            background: var(--green-border);
+            color: #ffffff;
+        }
+
+        .opt-btn.is-wrong {
+            background: var(--red-bg);
+            border-color: var(--red-border);
+            color: var(--red-text);
+            font-weight: 600;
+        }
+        .opt-btn.is-wrong .opt-letter {
+            background: var(--red-border);
+            color: #ffffff;
+        }
+
+        .opt-btn.is-dimmed {
+            opacity: 0.52;
+        }
+
+        /* FEEDBACK BOX */
+        .feedback-box {
+            margin-top: 16px;
+            border-radius: 11px;
+            padding: 14px 16px;
+            font-size: 14.5px;
+            line-height: 1.5;
+            border-left: 5px solid transparent;
+        }
+
+        .feedback-box.ok {
+            background: #ecfdf5;
+            border-color: #10b981;
+            color: #064e3b;
+        }
+
+        .feedback-box.err {
+            background: #fef2f2;
+            border-color: #ef4444;
+            color: #7f1d1d;
+        }
+
+        .feedback-title {
+            font-weight: 800;
+            font-size: 15px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .anchor-line {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.14);
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .next-row {
+            margin-top: 14px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* COMPLETED CARD */
+        .done-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(15, 44, 89, 0.08);
+            border: 2px solid var(--green-border);
+        }
+
+        .done-card h2 {
+            color: var(--green-text);
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .done-card p {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            margin-bottom: 18px;
+        }
+
+        .done-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ADD QUESTION PANEL */
+        .add-panel {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 20px rgba(15, 44, 89, 0.08);
+            border: 2px solid var(--primary);
+        }
+
+        .add-panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .add-panel-head h3 {
+            font-size: 16px;
+            color: var(--primary);
+        }
+
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .hint-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            border-radius: 9px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            margin-top: 10px;
+        }
+
+        /* FOOTER BAR */
+        .footer-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            transition: all 0.25s ease;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* PRINT ONLY LIST */
+        #print-sheet {
+            display: none;
+        }
+
+        [hidden] { display: none !important; }
+
+        @media (max-width: 600px) {
+            .form-row-2 { grid-template-columns: 1fr; }
+            .q-text { font-size: 16px; }
+            .opt-btn { font-size: 14.5px; padding: 12px; }
+        }
+
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                padding: 0 !important;
+            }
+            .btn-print, .header-actions, .sync-bar, .control-card, #quiz-stage, #add-panel, .footer-tools, .toast {
+                display: none !important;
+            }
+            .header {
+                background: #fff !important;
+                color: #000 !important;
+                box-shadow: none !important;
+                border: 1px solid #000 !important;
+            }
+            .header-title h1, .header-title p { color: #000 !important; }
+            #print-sheet {
+                display: block !important;
+            }
+            .print-q {
+                border: 1px solid #888;
+                padding: 10px 12px;
+                margin-bottom: 10px;
+                break-inside: avoid;
+                background: #fff !important;
+                color: #000 !important;
+            }
+            .print-q h4 { margin-bottom: 6px; font-size: 13.5px; }
+            .print-q ul { margin: 4px 0 6px 18px; font-size: 12.5px; }
+            .print-q .print-ans { font-size: 12px; border-top: 1px dashed #666; padding-top: 4px; margin-top: 6px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-top">
+            <div class="header-title">
+                <h1>🎯 Quiz Sesiune — Antrenor Rapid</h1>
+                <p>1 întrebare odată · Salvare automată PC ↔ Telefon ↔ AI</p>
+            </div>
+            <button class="btn-print" onclick="preparePrintAndPrint()">🖨️ Printează / Salvează PDF</button>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-green" onclick="toggleAddPanel()">➕ Adaugă întrebare</button>
+            <button class="btn" onclick="syncFromCloud(true)">🔄 Sincronizează</button>
+            <button class="btn btn-outline" onclick="exportBackup()">💾 Backup</button>
+        </div>
+    </div>
+
+    <!-- SYNC BAR -->
+    <div class="sync-bar">
+        <div class="sync-status">
+            <span class="pulse-dot" id="sync-dot"></span>
+            <span id="sync-text">Se conectează la Cloud...</span>
+        </div>
+        <div style="color: var(--text-muted);">
+            💻 PC ↔ 📱 Telefon ↔ 🤖 AI
+        </div>
+    </div>
+
+    <!-- SUBJECT SELECTOR & PROGRESS -->
+    <div class="control-card">
+        <div class="select-row">
+            <div class="select-group">
+                <label class="select-label" for="subject-select">Disciplina</label>
+                <select id="subject-select" class="select-field" onchange="onSubjectChange()"></select>
+            </div>
+            <div class="select-group" style="max-width: 240px;">
+                <label class="select-label" for="module-select">Modul / Capitol</label>
+                <select id="module-select" class="select-field" onchange="onModuleChange()"></select>
+            </div>
+        </div>
+        <div class="progress-meta">
+            <div class="stat-chips">
+                <span class="chip chip-known" id="stat-known">✅ Știute: 0 / 0</span>
+                <span class="chip chip-wrong" id="stat-wrong">🔴 De repetat: 0</span>
+                <span class="chip chip-new" id="stat-new">⚪ Rămase: 0</span>
+            </div>
+            <span id="stat-pct" style="color: var(--green-text);">0%</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- ADD QUESTION PANEL -->
+    <div id="add-panel" class="add-panel" hidden>
+        <div class="add-panel-head">
+            <h3>➕ Adaugă o întrebare nouă</h3>
+            <button class="btn btn-outline" onclick="toggleAddPanel(false)" style="padding: 5px 10px;">✕ Închide</button>
+        </div>
+        <div class="form-grid">
+            <div class="form-row-2">
+                <div>
+                    <label class="select-label">Materia</label>
+                    <select id="add-subject" class="select-field" onchange="toggleCustomSubject()"></select>
+                </div>
+                <div>
+                    <label class="select-label">Capitol / Modul (opțional)</label>
+                    <input type="text" id="add-mod" class="input-field" placeholder="ex. Modul 7 · Motivație">
+                </div>
+            </div>
+            <div id="custom-subject-wrap" hidden>
+                <label class="select-label">Nume materie nouă</label>
+                <input type="text" id="add-custom-subject" class="input-field" placeholder="ex. Psihologie Judiciară">
+            </div>
+            <div>
+                <label class="select-label">Întrebarea</label>
+                <textarea id="add-q" class="textarea-field" placeholder="Scrie întrebarea..."></textarea>
+            </div>
+            <div class="form-row-2">
+                <input type="text" id="add-opt0" class="input-field" placeholder="Varianta A">
+                <input type="text" id="add-opt1" class="input-field" placeholder="Varianta B">
+                <input type="text" id="add-opt2" class="input-field" placeholder="Varianta C">
+                <input type="text" id="add-opt3" class="input-field" placeholder="Varianta D">
+            </div>
+            <div class="form-row-2">
+                <div>
+                    <label class="select-label">Varianta corectă</label>
+                    <select id="add-ans" class="select-field">
+                        <option value="0">A</option>
+                        <option value="1">B</option>
+                        <option value="2">C</option>
+                        <option value="3">D</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="select-label">Ancoră vizuală / Truc (opțional)</label>
+                    <input type="text" id="add-tip" class="input-field" placeholder="ex. V4 = culoare, V5 = mișcare">
+                </div>
+            </div>
+            <div>
+                <label class="select-label">Explicația răspunsului corect</label>
+                <textarea id="add-exp" class="textarea-field" placeholder="De ce este aceasta varianta corectă..."></textarea>
+            </div>
+            <button class="btn btn-green btn-lg" onclick="saveNewQuestion()">💾 Salvează întrebarea în Cloud</button>
+        </div>
+        <div class="hint-box">
+            💡 <strong>Pont rapid:</strong> Pentru seturi mari (20–30 de întrebări dintr-un curs nou), nu trebuie să le tastezi manual — spune-i direct AI-ului în chat <em>„Mai bagă întrebări la [Materie]”</em> și apar automat aici prin Cloud Sync!
+        </div>
+    </div>
+
+    <!-- MAIN SINGLE-QUESTION STAGE -->
+    <div id="quiz-stage"></div>
+
+    <!-- FOOTER TOOLS -->
+    <div class="footer-tools">
+        <button class="btn btn-outline" onclick="skipQuestion()">⏭️ Sari peste întrebare</button>
+        <button class="btn btn-danger-outline" onclick="resetCurrentSubject()">🔄 Repetă materia de la zero</button>
+    </div>
+
+    <!-- PRINT SHEET (VISIBLE ONLY WHEN PRINTING) -->
+    <div id="print-sheet"></div>
+</div>
+
+<div class="toast" id="toast">Salvat!</div>
+
+<script>
+    const STORAGE_KEY = "quiz_sesiune_mihai_2026_v1";
+    const CLOUD_URL = "https://mantledb.sh/v2/quiz-mihai-85b9f2c4/data";
+    const LETTERS = ["A", "B", "C", "D"];
+
+    const DEFAULT_SUBJECTS = {
+        "neuro": "🧠 Neuroștiințe Cognitive (22 ian)",
+        "testare": "📊 Testare Psihologică I",
+        "judiciara": "⚖️ Psihologie Judiciară (26 ian)",
+        "varste": "🌱 Psihologia Vârstelor (29 ian)",
+        "sociala": "👥 Psihologie Socială (3 feb)",
+        "statistica": "📈 PEAD / Statistică"
+    };
+
+    const SEED_QUESTIONS = [
+        // MODUL 1 — Introducere, Marr, Istoric, Metode, Rețele, Neuromituri
+        {
+            id: "ncc_01", subject: "neuro", mod: "Modul 1 · Introducere",
+            q: "Ce au demonstrat cazurile Phineas Gage (1848) și pacientul E.V.R. (Eslinger & Damasio, 1985) după leziuni ale cortexului prefrontal ventromedial (vmPFC)?",
+            opts: [
+                "Pierderea completă a memoriei declarative și a limbajului fluent",
+                "IQ-ul și limbajul pot rămâne intacte, dar controlul impulsurilor și deciziile din viața reală se prăbușesc",
+                "Orbire corticală cu păstrarea ocolirii obstacolelor (Blindsight)",
+                "Incapacitatea de a recunoaște fețele familiare (prosopagnozie)"
+            ],
+            ans: 1,
+            exp: "Atât Phineas Gage, cât și E.V.R. aveau IQ și limbaj normale, dar leziunea vmPFC le-a distrus capacitatea de a lua decizii adaptative și de a-și regla impulsurile.",
+            tip: "vmPFC = «busola emoțională a deciziilor»: fără ea ai IQ bun pe hârtie, dar iei decizii dezastruoase în viață."
+        },
+        {
+            id: "ncc_02", subject: "neuro", mod: "Modul 1 · Introducere",
+            q: "Care sunt cele 3 niveluri de analiză ale lui David Marr pentru a înțelege un proces cognitiv?",
+            opts: [
+                "Senzorial, perceptiv și motor",
+                "Computațional, algoritmic/reprezentațional și al implementării fizice",
+                "Conștient, preconștient și inconștient",
+                "Molecular, celular și comportamental"
+            ],
+            ans: 1,
+            exp: "David Marr propune: 1) Computațional (ce problemă rezolvă?), 2) Algoritmic (prin ce pași/reguli?), 3) Implementare (cum rulează fizic în neuroni/sinapse?).",
+            tip: "Marr = CE vrea (computațional) → CUM calculează (algoritmic) → PE CE hardware (implementare)."
+        },
+        {
+            id: "ncc_03", subject: "neuro", mod: "Modul 1 · Introducere",
+            q: "Ce demonstrează o «disociere dublă» (de ex. afazia Broca vs. afazia Wernicke)?",
+            opts: [
+                "Că ambele funcții depind de exact aceeași arie corticală",
+                "Că cele două funcții depind de mecanisme neurale independente",
+                "Că o sarcină este pur și simplu mai grea decât cealaltă",
+                "Că emisfera dreaptă compensează complet leziunea din stânga"
+            ],
+            ans: 1,
+            exp: "Pacientul Broca înțelege dar nu vorbește; pacientul Wernicke vorbește fluent dar nu înțelege — dovadă clară că funcțiile sunt independente neural.",
+            tip: "Disociere dublă = «X în cruce»: A merge / B stricat la un pacient, A stricat / B merge la altul → două circuite separate!"
+        },
+        {
+            id: "ncc_04", subject: "neuro", mod: "Modul 1 · Introducere",
+            q: "În Modelul Triple-Network (Menon, 2011), ce rețea funcționează ca «întrerupător / comutator» între DMN și Rețeaua Executivă Centrală (CEN)?",
+            opts: [
+                "Rețeaua Salienței (SN — Insula anterioară + dACC)",
+                "Cortexul vizual primar (V1)",
+                "Calea ventrală occipito-temporală",
+                "Cerebelul și trunchiul cerebral"
+            ],
+            ans: 0,
+            exp: "Rețeaua Salienței (Insula anterioară + dACC) detectează ce este relevant acum și comută creierul din visare/repaus (DMN) în execuție activă (CEN).",
+            tip: "SN (Salience) = «macagiul» care schimbă șina între DMN (lumea internă) și CEN (sarcina externă)."
+        },
+        {
+            id: "ncc_05", subject: "neuro", mod: "Modul 1 · Introducere",
+            q: "Ce reprezintă «Inferența Inversă» (Reverse Inference — Poldrack, 2006) în neuroimagistică?",
+            opts: [
+                "Folosirea TMS pentru a stimula un mușchi al mâinii",
+                "Eroarea de a deduce o stare mentală specifică doar din activarea unei zone pe fMRI",
+                "Măsurarea activității cerebrale simultan la două persoane",
+                "Compararea rezoluției temporale a EEG cu cea spațială a PET"
+            ],
+            ans: 1,
+            exp: "O zonă precum insula sau amigdala se activează în zeci de stări diferite; a spune «s-a aprins insula, deci sigur simte dezgust» e o eroare logică.",
+            tip: "Activarea pe fMRI e corelație, nu etichetă unică — o zonă are mai multe «meserii»!"
+        },
+        {
+            id: "ncc_06", subject: "neuro", mod: "Modul 1 · Introducere",
+            q: "Care dintre următoarele afirmații despre rezoluția metodelor și undele ERP este CORECTĂ?",
+            opts: [
+                "fMRI are rezoluție temporală la nivel de milisecunde, iar EEG la nivel de secunde",
+                "EEG/ERP are rezoluție temporală de milisecunde, iar fMRI are rezoluție spațială de 1–3 mm",
+                "Unda MMN (Mismatch Negativity) apare doar când participantul e atent voluntar",
+                "TMS este o metodă pur corelațională, nu cauzală"
+            ],
+            ans: 1,
+            exp: "EEG/ERP prinde timpul la milisecundă (slabă pe spațiu), fMRI vede precis unde (1–3 mm, dar lent, în secunde), iar TMS este metodă cauzală.",
+            tip: "EEG = cronometru (milisecunde) | fMRI = GPS (milimetri) | TMS = întrerupător cauzal."
+        },
+
+        // MODUL 2 — Senzație, Percepție, Calea Vizuală, Blindsight, V2/V4/V5
+        {
+            id: "ncc_07", subject: "neuro", mod: "Modul 2 · Percepție",
+            q: "Care este SINGURUL simț care NU face mai întâi escală în talamus înainte de a ajunge la cortexul primar?",
+            opts: [
+                "Auzul",
+                "Gustul",
+                "Olfacția (mirosul)",
+                "Somatosenzația (atingerea)"
+            ],
+            ans: 2,
+            exp: "Informația olfactivă merge din mucoasa nazală → bulbul olfactiv → direct în cortexul piriform și amigdală, ocolind talamusul.",
+            tip: "Talamusul e «Gara Centrală» a simțurilor — doar MIROSUL are linie directă «expres» spre amigdală și cortex!"
+        },
+        {
+            id: "ncc_08", subject: "neuro", mod: "Modul 2 · Percepție",
+            q: "Cum sunt organizate frecvențele sonore pe harta tonotopică a cohleei?",
+            opts: [
+                "Baza cohleei răspunde la frecvențe joase, iar vârful (apexul) la frecvențe înalte",
+                "Baza cohleei răspunde la frecvențe ÎNALTE (~20.000 Hz), iar vârful (apexul) la frecvențe JOASE (~200 Hz)",
+                "Toate frecvențele activează uniform întreaga membrană bazilară",
+                "Doar cortexul auditiv A1 are hartă tonotopică, cohleea nu"
+            ],
+            ans: 1,
+            exp: "La intrare (baza cohleei, rigidă și îngustă) vibrează sunetele înalte; până la vârf (apex, lat și flexibil) ajung sunetele joase/groase.",
+            tip: "Gândește-te la un pian: la intrare (Bază) = note ÎNALTE; în fund (Apex/Vârf) = bași JOȘI."
+        },
+        {
+            id: "ncc_09", subject: "neuro", mod: "Modul 2 · Percepție",
+            q: "De ce simt unii pacienți cu mâna amputată atingeri în «degetele fantomă» atunci când sunt atinși pe obraz (Ramachandran)?",
+            opts: [
+                "Din cauza unei leziuni în aria V4 din lobul occipital",
+                "Deoarece în harta somatotopică S1 reprezentarea feței este lipită de cea a mâinii și îi invadează cortexul rămas liber",
+                "Din cauza întreruperii corpului calos",
+                "Deoarece corpusculii Pacini din obraz se conectează la nervul optic"
+            ],
+            ans: 1,
+            exp: "În homunculusul din S1, fața și mâna sunt vecine directe. După amputare, axonii feței invadează teritoriul nefolosit al mâinii (remapare corticală).",
+            tip: "Vecinii din S1: Fața stă «gard în gard» cu Mâna — când curtea mâinii rămâne goală, vecinul se extinde peste gard!"
+        },
+        {
+            id: "ncc_10", subject: "neuro", mod: "Modul 2 · Percepție",
+            q: "Pacientul T.N. (leziune bilaterală în V1 — cecitate corticală) ocolește perfect obstacolele de pe un hol fără să vadă conștient nimic (Blindsight). Ce cale explică fenomenul?",
+            opts: [
+                "Calea subcorticală veche prin Coliculul Superior și Pulvinar către ariile dorsale/amigdală",
+                "Activarea exclusivă a ariei lui Broca",
+                "Regenerarea completă a nervului optic în 24 de ore",
+                "Harta tonotopică din lobul temporal"
+            ],
+            ans: 0,
+            exp: "Chiar cu V1 distrus (deci fără vedere conștientă), calea subcorticală (Colicul Superior → Pulvinar → arii motorii/dorsale și amigdală) ghidează inconștient ocolirea.",
+            tip: "Blindsight = «pilotul automat vechi» (Colicul Superior + Pulvinar) care ocolește obstacolele chiar dacă ecranul conștient (V1) e stins."
+        },
+        {
+            id: "ncc_11", subject: "neuro", mod: "Modul 2 · Percepție",
+            q: "Unde se activează neuronii la contururile iluzorii (ex. triunghiul/pătratul lui Kanizsa) și unde apare percepția conștientă a iluziilor?",
+            opts: [
+                "Exclusiv în retină și nervul optic",
+                "În aria V2 și regiunile vizuale secundare/superioare lui V1",
+                "Exclusiv în nucleul geniculat lateral (LGN)",
+                "În cerebel și cortexul motor primar M1"
+            ],
+            ans: 1,
+            exp: "V1 reflectă fidel stimulul fizic real; iluziile (cum sunt contururile Kanizsa în V2) și experiența perceptivă apar în ariile vizuale secundare/superioare.",
+            tip: "V1 = camera video brută | V2+ = «editorul» care completează liniile lipsă (iluzia Kanizsa)."
+        },
+        {
+            id: "ncc_12", subject: "neuro", mod: "Modul 2 · Percepție",
+            q: "Ce diferențiază Acromatopsia cerebrală (pacientul P.T.) de Akinetopsie (pacienta M.P.)?",
+            opts: [
+                "Acromatopsia = leziune V4 (pierderea culorii); Akinetopsia = leziune V5/MT (pierderea percepției mișcării)",
+                "Acromatopsia = defect retinian de conuri; Akinetopsia = pierderea auzului",
+                "Acromatopsia = leziune V5/MT; Akinetopsia = leziune V4",
+                "Ambele sunt cauzate de leziuni ale hipocampului"
+            ],
+            ans: 0,
+            exp: "Leziunea V4 distruge percepția culorii (acromatopsie — lumea în gri; la P.T. și forma), iar leziunea V5/MT distruge percepția mișcării (akinetopsie — M.P. vedea lumea în cadre statice).",
+            tip: "V4 = Culoare (4 litere în «CROM» / «V4-Culoare») | V5/MT = Mișcare (MT = Motion = Mișcare!)."
+        },
+
+        // MODUL 3 — Percepție Multimodală, Obiecte, Agnozii, Fețe
+        {
+            id: "ncc_13", subject: "neuro", mod: "Modul 3 · Obiecte & Fețe",
+            q: "În Efectul McGurk (auzi «BA», vezi buzele spunând «GA» și percepi «DA»), ce regiune cerebrală realizează integrarea audio-vizuală?",
+            opts: [
+                "Șanțul Temporal Superior (STS)",
+                "Aria Fusiformă a Fețelor (FFA)",
+                "Bulbul olfactiv",
+                "Cortexul motor primar (M1)"
+            ],
+            ans: 0,
+            exp: "Șanțul Temporal Superior (STS) este hub-ul principal de integrare multimodală (audio-vizuală) și de procesare a mișcărilor dinamice ale feței/buzelor.",
+            tip: "STS = «mixerul multimodal»: combină sunetul cu mișcarea buzelor (McGurk) și citește expresiile dinamice."
+        },
+        {
+            id: "ncc_14", subject: "neuro", mod: "Modul 3 · Obiecte & Fețe",
+            q: "Pacienta D.F. (leziune bilaterală în LOC — calea ventrală) NU poate spune verbal înclinația unei fante, dar introduce perfect un card în acea fantă. Ce demonstrează cazul ei?",
+            opts: [
+                "Că are ataxie optică produsă de o leziune parietală",
+                "Disocierea dintre calea ventrală (percepție conștientă «Ce?») și calea dorsală (ghidare motorie «Cum?»)",
+                "Că memoria de lucru a lui Baddeley este localizată în V1",
+                "Că sinestezia apare după intoxicația cu monoxid de carbon"
+            ],
+            ans: 1,
+            exp: "D.F. are calea ventrală (LOC) distrusă → nu recunoaște conștient forma, dar calea dorsală (parietală) e intactă → mâna «știe» cum să rotească și să introducă cardul.",
+            tip: "D.F. = Ventrală stricată («Nu știu CE văd»), Dorsală bună («Mâna știe CUM să bage plicul»). Inversul ei = Ataxia optică!"
+        },
+        {
+            id: "ncc_15", subject: "neuro", mod: "Modul 3 · Obiecte & Fețe",
+            q: "Cum deosebești rapid un pacient cu agnozie vizuală de unul cu pierdere de memorie semantică (demență) folosind o furculiță?",
+            opts: [
+                "Cel cu agnozie vizuală nu poate vorbi deloc",
+                "Când ia furculița în mână (tactil), cel cu agnozie vizuală o recunoaște imediat, pe când cel cu tulburare de memorie nu o recunoaște nici tactil",
+                "Cel cu demență o recunoaște vizual, dar nu o poate atinge",
+                "Niciunul nu poate fi testat cu obiecte reale"
+            ],
+            ans: 1,
+            exp: "În agnozia vizuală, cunoștințele despre obiect sunt intacte — doar intrarea vizuală e blocată; prin pipăit (tactil) pacientul recunoaște pe loc furculița.",
+            tip: "Testul furculiței: o recunoaște pe pipăite = Agnozie vizuală (ochii nu comunică cu memoria). Nu o știe nici pipăită = Memorie afectată."
+        },
+        {
+            id: "ncc_16", subject: "neuro", mod: "Modul 3 · Obiecte & Fețe",
+            q: "Un pacient (cazul F.R.A.) poate copia fidel desene complexe și poate colora separat obiecte suprapuse, dar eșuează la testul de potrivire după funcție (nu știe că o umbrelă închisă și una deschisă sunt același obiect). Ce agnozie are?",
+            opts: [
+                "Agnozie aperceptivă",
+                "Agnozie integrativă (ca pacientul C.K.)",
+                "Agnozie asociativă",
+                "Simultanagnozie (sindrom Bálint)"
+            ],
+            ans: 2,
+            exp: "În agnozia asociativă (F.R.A.), percepția formei e intactă (copiază și separă suprapunerile perfect), dar perceptul nu se leagă de sens/memoria semantică.",
+            tip: "Aperceptivă = nu vede forma | Integrativă (C.K.) = nu leagă piesele (suprapuneri) | Asociativă (F.R.A.) = copiază perfect, dar fără sens!"
+        },
+        {
+            id: "ncc_17", subject: "neuro", mod: "Modul 3 · Obiecte & Fețe",
+            q: "De ce pacientul J.B.R. (deficit specific de categorie) recunoștea mult mai bine uneltele (~90%, ex. foarfeca) decât animalele/plantele (~6%)?",
+            opts: [
+                "Pentru că uneltele sunt mai mari decât animalele",
+                "Pentru că uneltele activează și reprezentări kinestezice/motorii (cum le mânuim), nu doar vizuale",
+                "Pentru că animalele sunt procesate exclusiv în emisfera stângă",
+                "Pentru că uneltele sunt stocate în cortexul auditiv A1"
+            ],
+            ans: 1,
+            exp: "Ființele vii depind puternic de trăsături vizuale fine (ușor de confundat), pe când uneltele sunt ancorate și în arii senzorimotorii (gestul de a tăia cu foarfeca).",
+            tip: "Uneltele au «dublu backup» în creier: vizual + motor (mâna știe cum se ține foarfeca)!"
+        },
+        {
+            id: "ncc_18", subject: "neuro", mod: "Modul 3 · Obiecte & Fețe",
+            q: "Care este diferența funcțională dintre FFA (Aria Fusiformă a Fețelor) și STS (Șanțul Temporal Superior) în percepția fețelor?",
+            opts: [
+                "FFA procesează identitatea/trăsăturile statice («Cine e?»), iar STS procesează trăsăturile dinamice (expresii, direcția privirii, mișcarea buzelor)",
+                "FFA procesează clădiri și peisaje, iar STS procesează identitatea statică",
+                "Ambele produc unda P300 exclusiv la cuvinte scrise",
+                "FFA este hiperactivată în autism datorită densității crescute de neuroni"
+            ],
+            ans: 0,
+            exp: "FFA = invarianța facială (identitate: «Cine este?», hipoactivă în autism); STS = dinamica feței (expresii emoționale, privire, buze). Semnătura ERP a fețelor = N170.",
+            tip: "FFA = poza de buletin (FIXĂ: Cine?) | STS = filmul (DINAMICĂ: Ce expresie/privire are?)."
+        },
+
+        // MODUL 4 — Atenția, DAN/VAN, Hemineglijență, Bálint, Posner, TMS
+        {
+            id: "ncc_19", subject: "neuro", mod: "Modul 4 · Atenție & TMS",
+            q: "Care este rolul Rețelei Atenționale Ventrale (VAN — TPJ + VFC, lateralizată în emisfera dreaptă) în modelul Corbetta & Shulman?",
+            opts: [
+                "Control voluntar, top-down, ghidat exclusiv de scop",
+                "Funcționează ca un «întrerupător» (circuit breaker) bottom-up care oprește sarcina curentă când apare un stimul nou/salient",
+                "Stochează amintirile autobiografice din copilărie",
+                "Produce mișcarea voluntară a degetelor la TMS"
+            ],
+            ans: 1,
+            exp: "DAN (bilaterală: IPS + FEF) menține atenția voluntară top-down; VAN (emisfera dreaptă: TPJ + VFC) e «întrerupătorul» bottom-up (ex. un claxon brusc).",
+            tip: "DAN = «șoferul concentrat» (Dorsal = Dirijat voluntar) | VAN = «claxonul/întrerupătorul» din dreapta!"
+        },
+        {
+            id: "ncc_20", subject: "neuro", mod: "Modul 4 · Atenție & TMS",
+            q: "Ce a demonstrat celebrul experiment Piazza del Duomo din Milano (Bisiach & Luzzatti, 1978) la pacienții cu hemineglijență spațială (leziune parietală dreaptă)?",
+            opts: [
+                "Că hemineglijența este o formă de orbire retiniană a ochiului stâng",
+                "Că hemineglijența afectează chiar și reprezentarea mentală internă a spațiului (imaginația/memoria), nu doar vederea",
+                "Că pacienții ignoră jumătatea dreaptă a câmpului vizual",
+                "Că leziunea este întotdeauna în emisfera stângă"
+            ],
+            ans: 1,
+            exp: "Când își imaginau Piața Domului din unghiul opus, pacienții descriau exact clădirile pe care le ignoraseră cu 1 minut înainte (devenite acum «pe dreapta» în mintea lor).",
+            tip: "Piazza del Duomo = hemineglijența taie jumătatea stângă chiar și de pe «ecranul din minte», nu doar din ochi!"
+        },
+        {
+            id: "ncc_21", subject: "neuro", mod: "Modul 4 · Atenție & TMS",
+            q: "În fenomenul de EXTINCȚIE vizuală (testul degetelor), ce face un pacient cu hemineglijență dreaptă când neurologul ridică ambele degete SIMULTAN?",
+            opts: [
+                "Nu vede niciunul dintre degete",
+                "Vede doar degetul din dreapta (stimulul din stânga este «stins» în competiție), deși singur l-ar fi văzut",
+                "Vede doar degetul din stânga",
+                "Vede ambele degete dar nu le poate numi culoarea"
+            ],
+            ans: 1,
+            exp: "Când apare doar un deget în stânga, pacientul îl vede (deci NU e orb!). Dar când apar simultan două, stimulul din dreapta câștigă competiția și îl «stinge» pe cel din stânga.",
+            tip: "Extincția dovedește că hemineglijența e un BIAS de atenție (competiție), NU orbire!"
+        },
+        {
+            id: "ncc_22", subject: "neuro", mod: "Modul 4 · Atenție & TMS",
+            q: "Care este triada clasică a Sindromului Bálint (leziuni bilaterale parieto-occipitale)?",
+            opts: [
+                "Afazie, amnezie și apraxie verbală",
+                "Simultanagnozie, apraxie oculo-motorie și ataxie optică",
+                "Acromatopsie, akinetopsie și prosopagnozie",
+                "Ruminație, anhedonie și insomnie"
+            ],
+            ans: 1,
+            exp: "Sindromul Bálint combină: 1) Simultanagnozie (vede doar 1 obiect pe rând), 2) Apraxie oculo-motorie (nu poate ghida voluntar sacadele), 3) Ataxie optică (nu poate ghida mâna spre obiect).",
+            tip: "Bálint = «1 obiect, ochi blocați, mână pe lângă» (Simultanagnozie + Apraxie oculo-motorie + Ataxie optică)."
+        },
+        {
+            id: "ncc_23", subject: "neuro", mod: "Modul 4 · Atenție & TMS",
+            q: "În paradigma de cuing spațial a lui Posner și pe înregistrările ERP (ascultare dihotică / atenție vizuală), ce se întâmplă când atenția este orientată corect spre stimul?",
+            opts: [
+                "Timpul de reacție (RT) crește, iar undele P1/N1 dispar",
+                "Timpul de reacție (RT) este cel mai scurt (indiciu valid), iar amplitudinea undelor senzoriale timpurii P1/N1 crește",
+                "Se activează exclusiv cortexul olfactiv piriform",
+                "Indiciul invalid dă cel mai rapid timp de reacție"
+            ],
+            ans: 1,
+            exp: "Indiciul valid scurtează RT (~240 ms vs. ~305 ms invalid) prin amorsarea cortexului vizual (baseline shift) și amplifică undele timpurii P1 și N1.",
+            tip: "Atenția e ca un «amplificator de volum»: scade timpul de reacție și mărește undele timpurii P1/N1!"
+        },
+        {
+            id: "ncc_24", subject: "neuro", mod: "Modul 4 · Atenție & TMS",
+            q: "Care este diferența dintre protocoalele TMS cTBS și iTBS și ce protocol se folosește în terapia Stanford SNT pentru depresia rezistentă?",
+            opts: [
+                "cTBS este inhibitor (30–60 min), iTBS este excitator/facilitator (~30 min); protocolul Stanford SNT aplică iTBS pe dlPFC stâng (anticorelat cu sgACC)",
+                "cTBS este excitator, iTBS este inhibitor; SNT se aplică pe V1",
+                "Ambele au doar efect placebo de 1 milisecundă",
+                "SNT aplică cTBS pe hipocampul posterior timp de 8 săptămâni"
+            ],
+            ans: 0,
+            exp: "cTBS (continuu 40s) inhibă cortexul; iTBS (intermitent: 2s ON / 8s OFF) excită/facilitează. Stanford SNT folosește 10 sesiuni iTBS/zi (5 zile) pe dlPFC stâng cel mai anticorelat cu sgACC.",
+            tip: "cTBS = Continuu = «Coboară» (inhibă) | iTBS = Intermitent = «Împinge în sus» (excită → SNT în depresie!)."
+        },
+
+        // MODUL 5 — Emoții, LeDoux, S.M., Amigdală, Extincție, PTSD, Insulă
+        {
+            id: "ncc_25", subject: "neuro", mod: "Modul 5 · Emoții",
+            q: "În modelul celor două căi ale fricii (Joseph LeDoux), care este traseul «Căii Inferioare» (Low Road)?",
+            opts: [
+                "Talamus → Cortex vizual → Hipocamp → Amigdală",
+                "Talamus → direct la Amigdală (rapid, subcortical, declanșează alarma înainte de analiza conștientă)",
+                "Retină → Cerebel → Cortex motor",
+                "Insulă posterioară → Girus fusiform → dlPFC"
+            ],
+            ans: 1,
+            exp: "Low Road merge direct Talamus → Amigdală în zeci de ms (reacție de alarmă rapidă), în timp ce High Road trece prin cortex pentru analiza fină («era doar o creangă, nu un șarpe»).",
+            tip: "Low Road = «scurtătura de alarmă» (Talamus → Amigdală); High Road = «verificarea calmă prin cortex»."
+        },
+        {
+            id: "ncc_26", subject: "neuro", mod: "Modul 5 · Emoții",
+            q: "Pacienta S.M. (boala Urbach-Wiethe — distrugere bilaterală a amigdalei) nu recunoștea frica pe fețe. Ce instrucțiune simplă (Adolphs et al., 2005) i-a restabilit temporar recunoașterea fricii peste 80%?",
+            opts: [
+                "«Ascultă tonul vocii persoanei!»",
+                "«Uită-te la ochii din fotografie!»",
+                "«Desenează conturul gurii!»",
+                "«Închide ochiul stâng timp de 5 secunde!»"
+            ],
+            ans: 1,
+            exp: "S.M. nu privea spontan spre triunghiul ochilor (indiciul critic al fricii — albul ochilor larg deschiși). Când i s-a cerut explicit să privească ochii, a recunoscut frica normal!",
+            tip: "Frica se citește în OCHI (albul ochilor activează amigdala chiar și la 17 ms!) — S.M. se uita la gură/nas."
+        },
+        {
+            id: "ncc_27", subject: "neuro", mod: "Modul 5 · Emoții",
+            q: "În circuitul nucleilor amigdalei, care nucleu este poarta principală de INTRARE (Input) și care este poarta principală de IEȘIRE (Output) pentru reacțiile fiziologice/înghețare?",
+            opts: [
+                "Nucleul Central = Intrare; Nucleul Lateral = Ieșire",
+                "Nucleul Lateral (La) = Intrare (unde se produce LTP la condiționare); Nucleul Central (CeA) = Ieșire spre hipotalamus și PAG",
+                "Nucleul Bazal = Intrare vizuală directă din retină",
+                "Toți nucleii au exclusiv funcție de memorie spațială"
+            ],
+            ans: 1,
+            exp: "Semnalele senzoriale (CS + US) intră și converg în Nucleul Lateral (La), iar comanda finală de frică/înghețare/stres pleacă din Nucleul Central (CeA).",
+            tip: "L = Lateral = «La intrare» (Input) | C = Central = «Comanda de ieșire» (Output)."
+        },
+        {
+            id: "ncc_28", subject: "neuro", mod: "Modul 5 · Emoții",
+            q: "Cum funcționează EXTINCȚIA fricii la nivel neural și de ce este afectată în PTSD?",
+            opts: [
+                "Extincția șterge definitiv sinapsa veche de frică din amigdală",
+                "Extincția este o învățare nouă inhibitorie: vmPFC activează neuronii intercalați (ITC), care inhibă Nucleul Central (CeA); în PTSD, vmPFC e hipoactiv și hipocampul e hipofuncțional",
+                "Extincția depinde exclusiv de aria V4 și cortexul auditiv",
+                "În PTSD, vmPFC este hiperactiv și blochează complet amigdala"
+            ],
+            ans: 1,
+            exp: "Extincția NU șterge frica veche — o «frânează» activ prin circuitul vmPFC → ITC → inhibă CeA. În PTSD, frâna (vmPFC) e slabă, alarma (amigdala + dACC) e blocată pe ON, iar hipocampul nu separă contextul sigur.",
+            tip: "Extincția = «pedala de frână» (vmPFC → ITC ⊣ CeA), nu radiera! În PTSD pedala de frână e slabă."
+        },
+        {
+            id: "ncc_29", subject: "neuro", mod: "Modul 5 · Emoții",
+            q: "Ce diferență importantă a apărut în studiul lui Koenigs et al. (2008) pe veteranii cu leziuni în dmPFC față de cei cu leziuni în vmPFC?",
+            opts: [
+                "Leziunile dmPFC au produs 80% depresie moderată/severă, în timp ce leziunile vmPFC au avut 0% depresie severă (efect protector)",
+                "Ambele leziuni au dus la 100% depresie severă",
+                "Leziunile vmPFC au produs halucinații vizuale constante",
+                "Nu a existat nicio diferență între cele două grupuri"
+            ],
+            ans: 0,
+            exp: "Veteranii cu leziune în dmPFC au avut 80% depresie, iar cei cu leziune în vmPFC (regiune hiperactivă în ruminația negativă/auto-învinovățire) au avut 0% depresie severă!",
+            tip: "Paradoxul veteranilor: dmPFC lezat = 80% depresie | vmPFC lezat = 0% depresie severă (taie motorul ruminației)."
+        },
+        {
+            id: "ncc_30", subject: "neuro", mod: "Modul 5 · Emoții",
+            q: "Care este diferența dintre o leziune a INSULEI și o leziune a AMIGDALEI asupra evaluării emoționale a stimulilor?",
+            opts: [
+                "Leziunea insulei scade atât valența, cât și intensitatea (arousal) la AMBELE tipuri de stimuli (plăcuți și neplăcuți); leziunea amigdalei scade doar arousal-ul la stimuli NEPLĂCUȚI",
+                "Leziunea insulei afectează doar frica, iar leziunea amigdalei afectează doar bucuria",
+                "Insula posterioară procesează emoții complexe, iar insula anterioară doar temperatura",
+                "Leziunea amigdalei crește intensitatea fricii la stimuli neutri"
+            ],
+            ans: 0,
+            exp: "Insula (interocepția: posterioară = senzații viscerale de bază; anterioară = sentimente conștiente) aplatizează global emoțiile (plăcute & neplăcute), pe când amigdala taie arousal-ul la stimuli negativi.",
+            tip: "Insula lezată = «volum jos la TOT» (și + și -) | Amigdala lezată = «arousal jos doar la PERICOL (-)»."
+        },
+
+        // MODUL 6 — Învățare, Memorie, H.M./R.B., Place/Grid Cells, Taxonomie, Alzheimer, DMN
+        {
+            id: "ncc_31", subject: "neuro", mod: "Modul 6 · Memorie",
+            q: "În ce DOUĂ regiuni ale creierului este ferm demonstrată neurogeneza (nașterea de neuroni noi) la mamiferele adulte?",
+            opts: [
+                "Cortexul vizual V1 și cerebelul",
+                "Hipocampul (Girusul Dințat) și Bulbul olfactiv",
+                "Corpul calos și talamusul",
+                "Aria Broca și Aria Wernicke"
+            ],
+            ans: 1,
+            exp: "Neurogeneza adultă are loc în Girusul Dințat al hipocampului și în bulbul olfactiv; exercițiul fizic și mediul îmbogățit o cresc, iar stresul cronic o scade!",
+            tip: "Doar 2 «maternități» de neuroni la adult: Hipocamp (memorie) + Bulb olfactiv (miros). Alergarea le ajută, stresul le blochează!"
+        },
+        {
+            id: "ncc_32", subject: "neuro", mod: "Modul 6 · Memorie",
+            q: "Ce a demonstrat cazul pacientului R.B. (Zola-Morgan et al., 1986) în completarea celebrului caz H.M.?",
+            opts: [
+                "Că amigdala este singura responsabilă de memoria declarativă",
+                "Că o leziune minusculă limitată EXCLUSIV la aria CA1 a hipocampului (după ischemie) este suficientă pentru a produce amnezie anterogradă severă",
+                "Că memoria procedurală este distrusă de leziunile hipocampului",
+                "Că amnezia retrogradă șterge întotdeauna copilăria înaintea ultimilor ani"
+            ],
+            ans: 1,
+            exp: "La H.M. lipsise tot lobul temporal medial (hipocamp + amigdală + entorinal); la R.B., leziunea a fost strict în celulele CA1 ale hipocampului — dovedind rolul critic al hipocampului singur.",
+            tip: "H.M. = rezecție mare MTL | R.B. = «lunetistul» pe CA1 din hipocamp → amnezie anterogradă severă!"
+        },
+        {
+            id: "ncc_33", subject: "neuro", mod: "Modul 6 · Memorie",
+            q: "Unde se află «Celulele de loc» (Place cells — O'Keefe) și unde se află «Celulele tip grilă» (Grid cells — soții Moser, Nobel 2014)?",
+            opts: [
+                "Place cells în HIPOCAMP; Grid cells în CORTEXUL ENTORINAL (rețea hexagonală de coordonate)",
+                "Place cells în cortexul entorinal; Grid cells în ganglionii bazali",
+                "Ambele se află în girusul fusiform (FFA)",
+                "Place cells în cerebel; Grid cells în bulbul olfactiv"
+            ],
+            ans: 0,
+            exp: "Celulele de loc (Hipocamp) se aprind într-un loc anume, iar celulele grilă (Cortex entorinal) formează o rețea hexagonală de coordonate GPS.",
+            tip: "Hipocamp = «Pin-ul pe hartă» (Place cells) | Entorinal = «Grila GPS hexagonală» (Grid cells)."
+        },
+        {
+            id: "ncc_34", subject: "neuro", mod: "Modul 6 · Memorie",
+            q: "În taxonomia memoriei (Squire), de ce structuri depinde Memoria Procedurală (abilități motorii/cognitive) — ilustrată prin dubla disociere dintre H.M. și pacienții cu Boala Parkinson?",
+            opts: [
+                "Exclusiv de hipocampul anterior",
+                "De Striat / Ganglionii bazali (afectați în Parkinson, dar intacți la H.M.)",
+                "De cortexul vizual primar V1",
+                "De bulbul olfactiv și insulă"
+            ],
+            ans: 1,
+            exp: "H.M. (hipocamp afectat) nu formează amintiri declarative, dar învață abilități motorii; pacienții cu Parkinson (ganglionii bazali afectați) au memoria declarativă intactă, dar deficit procedural!",
+            tip: "Declarativă = Hipocamp (H.M.) | Procedurală = Striat / Ganglioni bazali (Parkinson) → dublă disociere!"
+        },
+        {
+            id: "ncc_35", subject: "neuro", mod: "Modul 6 · Memorie",
+            q: "Cât durează urma neurală în memoria senzorială ECOICĂ (auditivă) comparativ cu cea ICONICĂ (vizuală)?",
+            opts: [
+                "Ecoică: 300–500 ms; Iconică: peste 10 secunde",
+                "Ecoică: peste 10 secunde (~10–12 s); Iconică: doar 300–500 ms (0,3–0,5 s)",
+                "Ambele durează exact 2 minute",
+                "Memoria iconică durează o viață întreagă, iar cea ecoică 10 ms"
+            ],
+            ans: 1,
+            exp: "Ecoul unui sunet (memoria ecoică, testată prin MMN) persistă >10 secunde, în timp ce imaginea brută (memoria iconică) dispare în 300–500 ms.",
+            tip: "Ecou = «Ecoul din munți» ține mult (>10 s) | Icoană/Flash vizual = dispare într-o clipire (0,3–0,5 s)!"
+        },
+        {
+            id: "ncc_36", subject: "neuro", mod: "Modul 6 · Memorie",
+            q: "Ce este «Energia întunecată» a creierului (Marcus Raichle) și ce rețea corticală este lovită direct de plăcile de amiloid și atrofie în Boala Alzheimer?",
+            opts: [
+                "Creierul consumă 2% din energia corpului în repaus și 50% la sarcini; Alzheimer atacă doar cerebelul",
+                "Creierul (2% din masă) consumă 20% din energia corpului și doar +0,5–1% în plus la sarcini (restul susține activitatea intrinsecă DMN); Alzheimer lovește nodurile DMN (PCC, precuneus, cortex retrosplenial, girus unghiular) + hipocampul",
+                "Energia întunecată se referă la cei 90% din creier pe care nu îi folosim",
+                "Alzheimer produce exclusiv leziuni în aria V5/MT"
+            ],
+            ans: 1,
+            exp: "Chiar «în repaus», creierul arde ~19–20% din energia corpului (sarcinile adaugă doar 0,5–1%). Harta depunerilor de beta-amiloid și atrofiei din Alzheimer se suprapune aproape 1:1 peste DMN + hipocamp.",
+            tip: "2% greutate → 20% energie (doar +1% la muncă!) = DMN «motorul la ralanti», exact harta atacată în Alzheimer."
+        }
+    ];
+
+    let state = {
+        _updated_at: 0,
+        subjects: { ...DEFAULT_SUBJECTS },
+        questions: [],
+        progress: {} // { qid: { status: "known" | "wrong", wrongCount: n, lastSeen: ts } }
+    };
+
+    let currentSubject = "neuro";
+    let currentModule = "all";
+    let currentQ = null;
+    let answeredCurrent = false;
+    let lastQId = null;
+    let recentIds = [];
+    let isSyncing = false;
+
+    function loadLocal() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.questions)) {
+                    state = {
+                        _updated_at: parsed._updated_at || 0,
+                        subjects: { ...DEFAULT_SUBJECTS, ...(parsed.subjects || {}) },
+                        questions: parsed.questions,
+                        progress: parsed.progress || {}
+                    };
+                }
+            }
+        } catch (e) { console.error(e); }
+
+        if (!state.questions || state.questions.length === 0) {
+            state.questions = JSON.parse(JSON.stringify(SEED_QUESTIONS));
+        }
+    }
+
+    function saveLocal() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { console.error(e); }
+    }
+
+    async function syncToCloud() {
+        state._updated_at = Date.now();
+        saveLocal();
+        setSyncStatus("loading", "Se salvează în Cloud...");
+        try {
+            const res = await fetch(CLOUD_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(state)
+            });
+            if (res.ok) {
+                const t = new Date().toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" });
+                setSyncStatus("success", `Sincronizat cu Cloud (${t})`);
+            } else {
+                setSyncStatus("offline", "Salvat local (Eroare Cloud)");
+            }
+        } catch (e) {
+            setSyncStatus("offline", "Salvat local (Mod Offline)");
+        }
+    }
+
+    async function syncFromCloud(showFeedback = false) {
+        if (isSyncing) return;
+        isSyncing = true;
+        if (showFeedback) setSyncStatus("loading", "Se actualizează din Cloud...");
+        try {
+            const res = await fetch(CLOUD_URL, { cache: "no-store" });
+            if (res.ok) {
+                const cloud = await res.json();
+                if (cloud && Array.isArray(cloud.questions) && cloud.questions.length > 0) {
+                    const localTs = state._updated_at || 0;
+                    const cloudTs = cloud._updated_at || 0;
+                    if (cloudTs >= localTs || localTs === 0) {
+                        state = {
+                            _updated_at: cloudTs,
+                            subjects: { ...DEFAULT_SUBJECTS, ...(cloud.subjects || {}) },
+                            questions: cloud.questions,
+                            progress: cloud.progress || {}
+                        };
+                        saveLocal();
+                        rebuildSelectors();
+                        updateProgressUI();
+                        if (!currentQ || !state.questions.some(x => x.id === currentQ.id)) {
+                            pickNextQuestion();
+                        }
+                    } else if (localTs > cloudTs) {
+                        syncToCloud();
+                    }
+                    const t = new Date().toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" });
+                    setSyncStatus("success", `Sincronizat cu Cloud (${t})`);
+                    if (showFeedback) showToast("Actualizat din Cloud!");
+                } else if (state.questions.length > 0) {
+                    // Cloud empty -> push local seed
+                    syncToCloud();
+                }
+            } else {
+                setSyncStatus("offline", "Mod Offline (Salvat local)");
+            }
+        } catch (e) {
+            setSyncStatus("offline", "Mod Offline (Salvat local)");
+        } finally {
+            isSyncing = false;
+        }
+    }
+
+    function setSyncStatus(type, msg) {
+        const dot = document.getElementById("sync-dot");
+        const txt = document.getElementById("sync-text");
+        txt.innerText = msg;
+        if (type === "success") {
+            dot.style.background = "#10b981";
+            dot.style.animation = "pulse 2s infinite";
+        } else if (type === "loading") {
+            dot.style.background = "#f59e0b";
+            dot.style.animation = "pulse 0.8s infinite";
+        } else {
+            dot.style.background = "#ef4444";
+            dot.style.animation = "none";
+        }
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.innerText = msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function escapeHtml(s) {
+        return String(s || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function getPool() {
+        return state.questions.filter(q => {
+            if (currentSubject !== "all" && q.subject !== currentSubject) return false;
+            if (currentModule !== "all" && (q.mod || "General") !== currentModule) return false;
+            return true;
+        });
+    }
+
+    function rebuildSelectors() {
+        const subSel = document.getElementById("subject-select");
+        const addSubSel = document.getElementById("add-subject");
+
+        // Count questions per subject
+        const counts = {};
+        state.questions.forEach(q => { counts[q.subject] = (counts[q.subject] || 0) + 1; });
+
+        const keys = Object.keys(state.subjects);
+        // Ensure any custom subject from questions is also listed
+        Object.keys(counts).forEach(k => { if (!keys.includes(k)) keys.push(k); });
+
+        subSel.innerHTML = "";
+        keys.forEach(k => {
+            const c = counts[k] || 0;
+            const label = state.subjects[k] || k;
+            const opt = document.createElement("option");
+            opt.value = k;
+            opt.textContent = `${label} (${c})`;
+            subSel.appendChild(opt);
+        });
+        const allOpt = document.createElement("option");
+        allOpt.value = "all";
+        allOpt.textContent = `🎲 Toate materiile (${state.questions.length})`;
+        subSel.appendChild(allOpt);
+
+        if (![...subSel.options].some(o => o.value === currentSubject)) {
+            currentSubject = "neuro";
+        }
+        subSel.value = currentSubject;
+
+        // Add-question subject selector
+        addSubSel.innerHTML = "";
+        keys.forEach(k => {
+            const opt = document.createElement("option");
+            opt.value = k;
+            opt.textContent = state.subjects[k] || k;
+            addSubSel.appendChild(opt);
+        });
+        const newOpt = document.createElement("option");
+        newOpt.value = "__new__";
+        newOpt.textContent = "➕ Altă materie nouă...";
+        addSubSel.appendChild(newOpt);
+        if (currentSubject !== "all") addSubSel.value = currentSubject;
+
+        rebuildModuleSelector();
+    }
+
+    function rebuildModuleSelector() {
+        const modSel = document.getElementById("module-select");
+        const subQs = state.questions.filter(q => currentSubject === "all" || q.subject === currentSubject);
+        const mods = [...new Set(subQs.map(q => q.mod || "General"))];
+
+        modSel.innerHTML = `<option value="all">Toate modulele (${subQs.length})</option>`;
+        mods.forEach(m => {
+            const cnt = subQs.filter(q => (q.mod || "General") === m).length;
+            const opt = document.createElement("option");
+            opt.value = m;
+            opt.textContent = `${m} (${cnt})`;
+            modSel.appendChild(opt);
+        });
+
+        if (![...modSel.options].some(o => o.value === currentModule)) {
+            currentModule = "all";
+        }
+        modSel.value = currentModule;
+    }
+
+    function onSubjectChange() {
+        currentSubject = document.getElementById("subject-select").value;
+        currentModule = "all";
+        rebuildModuleSelector();
+        updateProgressUI();
+        pickNextQuestion();
+    }
+
+    function onModuleChange() {
+        currentModule = document.getElementById("module-select").value;
+        updateProgressUI();
+        pickNextQuestion();
+    }
+
+    function updateProgressUI() {
+        const pool = getPool();
+        const total = pool.length;
+        let known = 0, wrong = 0, fresh = 0;
+
+        pool.forEach(q => {
+            const p = state.progress[q.id];
+            if (p && p.status === "known") known++;
+            else if (p && p.status === "wrong") wrong++;
+            else fresh++;
+        });
+
+        const pct = total > 0 ? Math.round((known / total) * 100) : 0;
+        document.getElementById("stat-known").innerText = `✅ Știute: ${known} / ${total}`;
+        document.getElementById("stat-wrong").innerText = `🔴 De repetat: ${wrong}`;
+        document.getElementById("stat-new").innerText = `⚪ Rămase: ${fresh}`;
+        document.getElementById("stat-pct").innerText = `${pct}%`;
+        document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function pickNextQuestion() {
+        const pool = getPool();
+        const stage = document.getElementById("quiz-stage");
+        answeredCurrent = false;
+
+        if (pool.length === 0) {
+            currentQ = null;
+            const subName = currentSubject === "all" ? "această selecție" : (state.subjects[currentSubject] || currentSubject);
+            stage.innerHTML = `
+                <div class="done-card" style="border-color: #cbd5e1;">
+                    <h2 style="color: var(--primary);">📚 Încă nu sunt întrebări aici</h2>
+                    <p>La <strong>${escapeHtml(subName)}</strong> nu am încărcat întrebări încă. Poți adăuga una acum sau îmi poți spune în chat să urc setul din cursurile tale!</p>
+                    <div class="done-actions">
+                        <button class="btn btn-green" onclick="toggleAddPanel(true)">➕ Adaugă întrebare</button>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const unknown = pool.filter(q => {
+            const p = state.progress[q.id];
+            return !p || p.status !== "known";
+        });
+
+        if (unknown.length === 0) {
+            currentQ = null;
+            const subName = currentSubject === "all" ? "toate materiile" : (state.subjects[currentSubject] || currentSubject);
+            stage.innerHTML = `
+                <div class="done-card">
+                    <h2>🎉 Ai stăpânit toate cele ${pool.length} întrebări!</h2>
+                    <p>Ai răspuns corect la tot setul din <strong>${escapeHtml(subName)}</strong>. Vrei să introduci întrebări noi sau să repeți materia de la zero?</p>
+                    <div class="done-actions">
+                        <button class="btn btn-green" onclick="toggleAddPanel(true)">➕ Adaugă întrebări noi</button>
+                        <button class="btn btn-outline" onclick="resetCurrentSubject()">🔄 Repetă de la zero</button>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        // Smart spacing: avoid repeating the exact last question if other unknown exist
+        let candidates = unknown.filter(q => q.id !== lastQId);
+        if (candidates.length === 0) candidates = unknown;
+
+        // Prefer questions not seen in last 3 turns, and mix wrong (due for retry) with fresh
+        const notRecent = candidates.filter(q => !recentIds.includes(q.id));
+        const activePool = notRecent.length > 0 ? notRecent : candidates;
+
+        const wrongDue = activePool.filter(q => state.progress[q.id] && state.progress[q.id].status === "wrong");
+        const freshPool = activePool.filter(q => !state.progress[q.id]);
+
+        // 45% chance to surface a due wrong question (so mistakes come back naturally after a few turns)
+        let chosen;
+        if (wrongDue.length > 0 && (freshPool.length === 0 || Math.random() < 0.45)) {
+            wrongDue.sort((a, b) => (state.progress[a.id].lastSeen || 0) - (state.progress[b.id].lastSeen || 0));
+            chosen = wrongDue[0];
+        } else if (freshPool.length > 0) {
+            chosen = freshPool[Math.floor(Math.random() * freshPool.length)];
+        } else {
+            chosen = activePool[Math.floor(Math.random() * activePool.length)];
+        }
+
+        currentQ = chosen;
+        renderQuestionCard(currentQ);
+    }
+
+    function renderQuestionCard(q) {
+        const stage = document.getElementById("quiz-stage");
+        const p = state.progress[q.id];
+        const isRetry = p && p.status === "wrong";
+        const statusBadge = isRetry
+            ? `<span class="badge badge-retry">🔴 De repetat (greșită anterior)</span>`
+            : `<span class="badge badge-fresh">✨ Întrebare nouă</span>`;
+
+        stage.innerHTML = `
+            <div class="quiz-card">
+                <div class="q-badges">
+                    <span class="badge badge-mod">${escapeHtml(q.mod || "General")}</span>
+                    ${statusBadge}
+                </div>
+                <div class="q-text">${escapeHtml(q.q)}</div>
+                <div class="options-list" id="options-list">
+                    ${q.opts.map((opt, idx) => `
+                        <button class="opt-btn" id="opt-${idx}" onclick="selectOption(${idx})">
+                            <span class="opt-letter">${LETTERS[idx]}</span>
+                            <span>${escapeHtml(opt)}</span>
+                        </button>
+                    `).join("")}
+                </div>
+                <div id="feedback-area"></div>
+            </div>
+        `;
+    }
+
+    function selectOption(chosenIdx) {
+        if (answeredCurrent || !currentQ) return;
+        answeredCurrent = true;
+
+        const correctIdx = currentQ.ans;
+        const isCorrect = (chosenIdx === correctIdx);
+
+        // Style all buttons
+        currentQ.opts.forEach((_, idx) => {
+            const btn = document.getElementById("opt-" + idx);
+            btn.disabled = true;
+            if (idx === correctIdx) btn.classList.add("is-correct");
+            else if (idx === chosenIdx && !isCorrect) btn.classList.add("is-wrong");
+            else btn.classList.add("is-dimmed");
+        });
+
+        // Update progress immediately
+        const prev = state.progress[currentQ.id] || { wrongCount: 0 };
+        state.progress[currentQ.id] = {
+            status: isCorrect ? "known" : "wrong",
+            wrongCount: isCorrect ? (prev.wrongCount || 0) : (prev.wrongCount || 0) + 1,
+            lastSeen: Date.now()
+        };
+
+        lastQId = currentQ.id;
+        recentIds.push(currentQ.id);
+        if (recentIds.length > 3) recentIds.shift();
+
+        updateProgressUI();
+        syncToCloud();
+
+        const tipHtml = currentQ.tip
+            ? `<div class="anchor-line">💡 Ancoră de memorie: ${escapeHtml(currentQ.tip)}</div>`
+            : "";
+
+        const fb = document.getElementById("feedback-area");
+        if (isCorrect) {
+            fb.innerHTML = `
+                <div class="feedback-box ok">
+                    <div class="feedback-title">✅ Corect! Marcată ca știută.</div>
+                    <div>${escapeHtml(currentQ.exp || "")}</div>
+                    ${tipHtml}
+                </div>
+                <div class="next-row">
+                    <button class="btn btn-lg" onclick="pickNextQuestion()">Următoarea întrebare →</button>
+                </div>
+            `;
+        } else {
+            fb.innerHTML = `
+                <div class="feedback-box err">
+                    <div class="feedback-title">❌ Nu chiar — varianta corectă este ${LETTERS[correctIdx]} (revine mai târziu)</div>
+                    <div>${escapeHtml(currentQ.exp || "")}</div>
+                    ${tipHtml}
+                </div>
+                <div class="next-row">
+                    <button class="btn btn-lg" onclick="pickNextQuestion()">Am înțeles, următoarea →</button>
+                </div>
+            `;
+        }
+    }
+
+    function skipQuestion() {
+        if (currentQ) lastQId = currentQ.id;
+        pickNextQuestion();
+    }
+
+    function resetCurrentSubject() {
+        const pool = getPool();
+        if (pool.length === 0) return;
+        const label = currentSubject === "all" ? "toate materiile" : (state.subjects[currentSubject] || currentSubject);
+        if (!confirm(`Resetezi progresul la «${label}» ca să repeți toate cele ${pool.length} întrebări de la zero?`)) return;
+        pool.forEach(q => { delete state.progress[q.id]; });
+        lastQId = null;
+        recentIds = [];
+        updateProgressUI();
+        pickNextQuestion();
+        syncToCloud();
+        showToast("Progres resetat — spor la recapitulare!");
+    }
+
+    function toggleAddPanel(force) {
+        const panel = document.getElementById("add-panel");
+        const nextHidden = (typeof force === "boolean") ? !force : !panel.hidden;
+        panel.hidden = nextHidden;
+        if (!nextHidden) {
+            panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+
+    function toggleCustomSubject() {
+        const val = document.getElementById("add-subject").value;
+        document.getElementById("custom-subject-wrap").hidden = (val !== "__new__");
+    }
+
+    function saveNewQuestion() {
+        let subKey = document.getElementById("add-subject").value;
+        if (subKey === "__new__") {
+            const customName = document.getElementById("add-custom-subject").value.trim();
+            if (!customName) { alert("Scrie numele materiei noi."); return; }
+            subKey = customName.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || ("sub_" + Date.now());
+            state.subjects[subKey] = "📘 " + customName;
+        }
+
+        const mod = document.getElementById("add-mod").value.trim() || "Adăugate de mine";
+        const qText = document.getElementById("add-q").value.trim();
+        const opts = [
+            document.getElementById("add-opt0").value.trim(),
+            document.getElementById("add-opt1").value.trim(),
+            document.getElementById("add-opt2").value.trim(),
+            document.getElementById("add-opt3").value.trim()
+        ];
+        const ans = parseInt(document.getElementById("add-ans").value, 10);
+        const exp = document.getElementById("add-exp").value.trim();
+        const tip = document.getElementById("add-tip").value.trim();
+
+        if (!qText || opts.some(o => !o)) {
+            alert("Completează întrebarea și toate cele 4 variante (A, B, C, D).");
+            return;
+        }
+
+        state.questions.push({
+            id: "u_" + Date.now().toString(36),
+            subject: subKey,
+            mod,
+            q: qText,
+            opts,
+            ans,
+            exp: exp || "Răspuns corect: " + opts[ans],
+            tip
+        });
+
+        // Clear form
+        ["add-q", "add-opt0", "add-opt1", "add-opt2", "add-opt3", "add-exp", "add-tip", "add-custom-subject"].forEach(id => {
+            document.getElementById(id).value = "";
+        });
+
+        currentSubject = subKey;
+        currentModule = "all";
+        rebuildSelectors();
+        updateProgressUI();
+        toggleAddPanel(false);
+        pickNextQuestion();
+        syncToCloud();
+        showToast("Întrebare salvată în Cloud!");
+    }
+
+    function exportBackup() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Quiz_Sesiune_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup descărcat!");
+    }
+
+    function preparePrintAndPrint() {
+        const pool = getPool();
+        const sheet = document.getElementById("print-sheet");
+        sheet.innerHTML = pool.map((q, i) => `
+            <div class="print-q">
+                <h4>${i + 1}. [${escapeHtml(q.mod || "General")}] ${escapeHtml(q.q)}</h4>
+                <ul>
+                    ${q.opts.map((o, idx) => `<li><strong>${LETTERS[idx]}.</strong> ${escapeHtml(o)}</li>`).join("")}
+                </ul>
+                <div class="print-ans">
+                    <strong>Răspuns corect: ${LETTERS[q.ans]}</strong> — ${escapeHtml(q.exp || "")}
+                    ${q.tip ? `<br><em>Ancoră: ${escapeHtml(q.tip)}</em>` : ""}
+                </div>
+            </div>
+        `).join("");
+        window.print();
+    }
+
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) syncFromCloud(); });
+    window.addEventListener("focus", () => syncFromCloud());
+
+    loadLocal();
+    rebuildSelectors();
+    updateProgressUI();
+    pickNextQuestion();
+    syncFromCloud();
+</script>
+</body>
+</html>
